@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "./mocha-preview.css";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -58,9 +58,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <head>
+        <link rel="stylesheet" href="/mocha-preview/mocha-preview.css" />
         <link rel="stylesheet" href="/mocha-footer/mocha-footer.css" />
       </head>
-      <body className={`${geist.className} min-h-screen antialiased`}>{children}</body>
+      <body className={`${geist.className} min-h-screen antialiased`}>
+        {children}
+        <Script src="/mocha-preview/mocha-preview.js" strategy="afterInteractive" />
+        <Script src="/mocha-footer/mocha-footer.js" strategy="lazyOnload" />
+      </body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import { useInterviewDraft } from "@/components/search/InterviewDraft";
 
 export function SiteFooter() {
@@ -9,17 +9,6 @@ export function SiteFooter() {
     event.preventDefault();
     draft.focusSearch();
   };
-
-  useEffect(() => {
-    const root = document.querySelector("footer.mf") as { mfSeek?: (t: number) => void } | null;
-    if (root && typeof root.mfSeek === "function") return;
-    if (document.querySelector('script[data-mocha-footer]')) return;
-    const script = document.createElement("script");
-    script.src = "/mocha-footer/mocha-footer.js";
-    script.dataset.mochaFooter = "true";
-    script.async = true;
-    document.body.appendChild(script);
-  }, []);
 
   return (
       <footer className="mf" id="close" data-surface="cobalt" aria-label="Site footer">

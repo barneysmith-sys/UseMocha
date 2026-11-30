@@ -61,7 +61,7 @@ export function SiteFooter() {
                 <span className="mf-mark">
                   <img src="/mocha-footer/assets/brand/startup-grind-mark-placeholder.png" alt="" width={50} height={48} />
                 </span>
-                Part of Startup Grind DC
+                Part of Startup Grind NYC
               </li>
             </ul>
           </div>

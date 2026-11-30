@@ -53,6 +53,8 @@
   container: mpvart / inline-size;
 }
 .mpv-sphere { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mpv-orb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.mpv.mpv-orb-on .mpv-sphere { visibility: hidden; }   /* the live orb replaces the static SVG */
 .mpv-pill {
   /* static transcript highlight, styled like a search bar: 94% of the tile, across the sphere's centre */
   position: absolute;

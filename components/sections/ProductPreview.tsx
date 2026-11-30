@@ -30,6 +30,7 @@ export function ProductPreview() {
               height={633}
               decoding="async"
             />
+            <canvas className="mpv-orb" aria-hidden="true" />
             <div className="mpv-pill">
               <div className="mpv-wave" aria-hidden="true">
                 <span className="mpv-wave-run">

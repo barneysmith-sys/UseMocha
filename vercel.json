@@ -1,16 +1,5 @@
 {
   "framework": "nextjs",
-  "functions": {
-    "api/interview.js": {
-      "maxDuration": 60
-    },
-    "api/speak.js": {
-      "maxDuration": 30
-    },
-    "api/callback.js": {
-      "maxDuration": 10
-    }
-  },
   "rewrites": [
     { "source": "/app", "destination": "/app.html" }
   ],

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { GEMINI_CURRENT, GEMINI_PREVIOUS, callGemini, generationConfigFor, visibleModelText } from "../api/interview.js";
+import { GEMINI_CURRENT, GEMINI_PREVIOUS, callGemini, generationConfigFor, visibleModelText } from "../lib/server/interview.js";
 
 test("current grader skips sampling overrides and reads the answer past thoughts", () => {
   const current = generationConfigFor(GEMINI_CURRENT, { json: true, maxOutputTokens: 8000, rewrite: false });

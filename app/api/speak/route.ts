@@ -1,4 +1,4 @@
-import handler from "../../../api/speak.js";
+import handler from "@/lib/server/speak.js";
 import { runNodeHandler } from "@/lib/server/nodeHandler";
 
 export const runtime = "nodejs";

@@ -1,4 +1,4 @@
-import handler from "../../../api/interview.js";
+import handler from "@/lib/server/interview.js";
 import { runNodeHandler } from "@/lib/server/nodeHandler";
 
 export const runtime = "nodejs";

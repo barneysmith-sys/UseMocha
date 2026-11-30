@@ -34,6 +34,9 @@ export function SiteFooter() {
                   <li>
                     <a href="#pathways">Pathways</a>
                   </li>
+                  <li>
+                    <a href="/about">About Mocha</a>
+                  </li>
                 </ul>
               </div>
               <div className="mf-col">

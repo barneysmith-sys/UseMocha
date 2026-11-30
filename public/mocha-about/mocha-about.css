@@ -1,0 +1,59 @@
+/* Mocha · About section. Every rule is scoped to .ma
+   The artwork is a 1254 x 1254 square. 1u = 1px of that square at any size. */
+html:has(.ma), body:has(.ma) { background: #031BFA; }
+.ma { background: #031BFA; min-height: 100vh; }
+.ma *, .ma *::before, .ma *::after { box-sizing: border-box; }
+.ma-wrap {
+  --u: calc(100cqw / 1254);
+  container-type: inline-size;
+  position: relative;
+  max-width: 1254px;
+  margin: 0 auto;
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.ma-frame { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+.ma-plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+
+/* hands box: mockup x 30..1250, y 255..855 */
+.ma-hands { position: absolute; left: calc(30 * var(--u)); top: calc(255 * var(--u)); width: calc(1220 * var(--u)); height: calc(600 * var(--u)); }
+.ma-hands-final, .ma-pixels { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ma-pixels { visibility: hidden; }
+.ma.ma-anim .ma-pixels { visibility: visible; }
+.ma.ma-anim .ma-hands-final { visibility: hidden; }
+
+.ma-title {
+  position: absolute; left: calc(119 * var(--u)); top: calc(118 * var(--u)); margin: 0;
+  font-size: calc(49 * var(--u)); line-height: 1; font-weight: 700; letter-spacing: -.012em;
+}
+.ma-note { position: absolute; left: calc(117 * var(--u)); top: calc(1002 * var(--u)); right: calc(100 * var(--u)); display: flex; gap: calc(39 * var(--u)); }
+.ma-ef { width: calc(134 * var(--u)); height: calc(134 * var(--u)); flex: none; display: block; }
+.ma-copy { margin-top: calc(-5 * var(--u)); }
+.ma-copy p { margin: 0; font-weight: 700; letter-spacing: .012em; }
+.ma-quote { font-size: calc(20.4 * var(--u)); line-height: calc(26.5 * var(--u)); }
+.ma-l { display: block; white-space: nowrap; }   /* the mockup's line breaks */
+.ma-by { margin-top: calc(9 * var(--u)) !important; font-size: calc(19.6 * var(--u)); line-height: calc(26 * var(--u)); }
+.ma-by a { color: inherit; text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
+.ma-by a:hover { opacity: .82; }
+.ma-by a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ma-nv { margin-top: calc(10 * var(--u)) !important; display: flex; align-items: center; gap: calc(11 * var(--u)); font-size: calc(21 * var(--u)); line-height: 1; }
+.ma-nv img { width: calc(40 * var(--u)); height: auto; display: block; }
+
+/* narrow: the art stays square and exact; the note moves under it at a readable size */
+@container (max-width: 760px) {
+  .ma-frame { aspect-ratio: 1254 / 900; }               /* crop the empty band under the hands */
+  .ma-plate { height: auto; aspect-ratio: 1 / 1; }
+  .ma-title { font-size: max(24px, calc(49 * var(--u))); }
+  .ma-note { position: static; padding: 0 20px 36px; gap: 16px; }
+  .ma-ef { width: 64px; height: 64px; }
+  .ma-copy { margin-top: -3px; }
+  .ma-quote { font-size: 15px; line-height: 21px; }
+  .ma-l { display: inline; white-space: normal; }
+  .ma-by { font-size: 14px; line-height: 20px; margin-top: 8px !important; }
+  .ma-nv { font-size: 14px; gap: 8px; margin-top: 10px !important; }
+  .ma-nv img { width: 26px; }
+}
+@container (max-width: 480px) {
+  .ma-note { flex-direction: column; }
+}

@@ -1,3 +1,21 @@
+const WAVE_PATH =
+  "M-40 12c5 0 5-7 10-7s5 14 10 14 5-14 10-14 5 14 10 14 5-14 10-14 5 14 10 14 5-14 10-14 5 14 10 14 5-14 10-14 5 14 10 14 5-7 10-7";
+
+function WaveMark() {
+  return (
+    <svg viewBox="0 0 60 24" focusable="false">
+      <path
+        d={WAVE_PATH}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function ProductPreview() {
   return (
     <section className="mpv" id="preview" data-surface="paper" aria-label="Sample Mocha interview review">
@@ -13,18 +31,12 @@ export function ProductPreview() {
               decoding="async"
             />
             <div className="mpv-pill">
-              <svg className="mpv-wave" viewBox="0 0 64 24" aria-hidden="true">
-                <g className="mpv-wave-run">
-                  <path
-                    d="M-40 12c5 0 5-7 10-7s5 14 10 14 5-14 10-14 5 14 10 14 5-14 10-14 5 14 10 14 5-14 10-14 5 14 10 14 5-14 10-14 5 14 10 14 5-7 10-7"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </g>
-              </svg>
+              <div className="mpv-wave" aria-hidden="true">
+                <span className="mpv-wave-run">
+                  <WaveMark />
+                  <WaveMark />
+                </span>
+              </div>
               <span className="mpv-live">we ended up aligning the team</span>
             </div>
           </div>

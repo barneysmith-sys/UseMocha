@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <head>
-        <link rel="stylesheet" href="/mocha-preview/mocha-preview.css" />
+        <link rel="stylesheet" href="/mocha-preview/mocha-preview.css?v=wave2" />
         <link rel="stylesheet" href="/mocha-footer/mocha-footer.css" />
       </head>
       <body className={`${geist.className} min-h-screen antialiased`}>

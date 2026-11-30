@@ -52,7 +52,7 @@
   aspect-ratio: 637 / 633;
   container: mpvart / inline-size;
 }
-.mpv-sphere { display: block; width: 100%; height: 100%; }
+.mpv-sphere { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mpv-pill {
   /* static transcript highlight, styled like a search bar: 94% of the tile, across the sphere's centre */
   position: absolute;
@@ -71,7 +71,15 @@
   padding: 0 3.3cqw;
   color: var(--mpv-ink);
 }
-.mpv-wave { width: max(22px, 10cqw); height: auto; color: var(--mpv-cobalt); flex: none; }
+.mpv-wave {
+  width: max(22px, 10cqw);
+  height: max(14px, 4.2cqw);
+  overflow: hidden;
+  flex: none;
+  color: var(--mpv-cobalt);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
 .mpv-live { font-size: max(12px, 3.85cqw); font-weight: 500; letter-spacing: -.01em; white-space: nowrap; line-height: 1; }
 
 /* ---------- review panel ---------- */
@@ -117,6 +125,7 @@
   padding: .06em .25em;
   margin: 0 -.05em;
   border-radius: 2px;
+  white-space: nowrap;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -185,14 +194,25 @@
 }
 
 /* ---------- live search bar (driven by mocha-preview.js) ---------- */
-.mpv-wave {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+/* Animate an HTML wrapper, not an SVG <g>: WebKit ignores CSS transforms on groups. */
+.mpv-wave-run {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+  animation: mpv-wave 1.2s linear infinite;
 }
-.mpv-wave-run { animation: mpv-wave 1.2s linear infinite; animation-play-state: paused; }
-.mpv.mpv-on .mpv-wave-run { animation-play-state: running; }
-@keyframes mpv-wave { from { transform: translateX(0); } to { transform: translateX(20px); } }
+.mpv-wave-run svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  flex: none;
+}
+@keyframes mpv-wave {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
 .mpv-live { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-right: 2px; }
 .mpv-live.mpv-typing::after {
   content: "";

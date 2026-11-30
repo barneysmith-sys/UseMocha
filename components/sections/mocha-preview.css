@@ -1,0 +1,222 @@
+/* Mocha · Preview section. Every rule is scoped to .mpv */
+.mpv {
+  --mpv-cobalt: #0031EF;
+  --mpv-ink: #101114;
+  --mpv-body: #1C1E23;
+  --mpv-label: #474B57;
+  --mpv-mute: #5C616D;
+  --mpv-border: #D2D5DB;
+  --mpv-rule: #E4E6EA;
+  --mpv-track: #E9EAEC;
+  --mpv-tint: #DCE4FF;
+  /* 1 design unit = 1px when the section content is 1640px wide (the Target) */
+  --u: calc(100cqw / 1640);
+  container: mpv / inline-size;
+  background: #fff;
+  color: var(--mpv-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: clamp(32px, 4.5vw, 72px) clamp(16px, 3.4vw, 56px);
+  box-sizing: border-box;
+  scroll-margin-top: 80px;
+}
+.mpv *, .mpv *::before, .mpv *::after { box-sizing: border-box; }
+.mpv p, .mpv h3, .mpv h4, .mpv ul, .mpv figure { margin: 0; padding: 0; }
+.mpv h3, .mpv h4 { font-family: inherit; }
+
+.mpv-inner {
+  max-width: 1640px;
+  margin: 0 auto;
+  display: grid;
+  --gap: max(10px, calc(14 * var(--u)));
+  grid-template-columns: minmax(0, 38.9fr) minmax(0, 61.1fr);
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+/* ---------- artwork tile ---------- */
+.mpv-tile {
+  position: relative;
+  background: var(--mpv-cobalt);
+  /* nearly square: height follows the tile's column width, and it stretches if the review is taller */
+  min-height: calc((100cqw - var(--gap)) * .389 * 633 / 637);
+  overflow: hidden;
+}
+.mpv-art {
+  /* the tile is never shorter than this, so the artwork always fits edge to edge */
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  aspect-ratio: 637 / 633;
+  container: mpvart / inline-size;
+}
+.mpv-sphere {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.mpv-pill {
+  /* static transcript highlight, styled like a search bar: 94% of the tile, across the sphere's centre */
+  position: absolute;
+  z-index: 2;
+  left: 3%;
+  right: 3%;
+  top: 51.8%;
+  transform: translateY(-50%);
+  height: max(26px, 7.6%);
+  overflow: hidden;
+  border-radius: 999px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: max(8px, 4.4cqw);
+  padding: 0 3.3cqw;
+  color: var(--mpv-ink);
+}
+.mpv-wave { width: max(22px, 10cqw); height: auto; color: var(--mpv-cobalt); flex: none; }
+.mpv-live { font-size: max(12px, 3.85cqw); font-weight: 500; letter-spacing: -.01em; white-space: nowrap; line-height: 1; }
+
+/* ---------- review panel ---------- */
+.mpv-panel {
+  border: 1px solid var(--mpv-border);
+  background: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(346 * var(--u));
+  padding: calc(32 * var(--u)) 0;
+  min-width: 0;
+}
+.mpv-review { padding: calc(6 * var(--u)) calc(20 * var(--u)) 0 calc(33 * var(--u)); min-width: 0; }
+.mpv-rubric {
+  border-left: 1px solid var(--mpv-rule);
+  padding: calc(6 * var(--u)) calc(32 * var(--u)) 0 calc(31 * var(--u));
+}
+.mpv-label {
+  font-size: max(11px, calc(14.5 * var(--u)));
+  line-height: 1.2;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--mpv-label);
+}
+.mpv-gap { margin-top: calc(36 * var(--u)) !important; }
+.mpv-q {
+  margin-top: calc(18 * var(--u)) !important;
+  font-size: max(20px, calc(31.5 * var(--u)));
+  line-height: 1.17;
+  letter-spacing: -.017em;
+  font-weight: 650;
+  max-width: 19.5em;
+}
+.mpv-a {
+  margin-top: calc(13 * var(--u)) !important;
+  font-size: max(15px, calc(18.3 * var(--u)));
+  line-height: 1.55;
+  color: var(--mpv-body);
+}
+.mpv-hl {
+  background: var(--mpv-tint);
+  color: inherit;
+  padding: .06em .25em;
+  margin: 0 -.05em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mpv-rule { border: 0; height: 1px; background: var(--mpv-rule); margin: calc(32 * var(--u)) 0 calc(30 * var(--u)); }
+.mpv-fq {
+  margin-top: calc(14 * var(--u)) !important;
+  font-size: max(18px, calc(25.5 * var(--u)));
+  line-height: 1.2;
+  letter-spacing: -.012em;
+  font-weight: 650;
+}
+.mpv-note {
+  margin-top: calc(12 * var(--u)) !important;
+  font-size: max(14px, calc(17.2 * var(--u)));
+  line-height: 1.55;
+  color: var(--mpv-mute);
+}
+.mpv-score { display: flex; align-items: baseline; gap: max(6px, calc(9 * var(--u))); margin-top: calc(18 * var(--u)) !important; }
+.mpv-num { font-size: max(44px, calc(64 * var(--u))); line-height: .95; font-weight: 650; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.mpv-over { font-size: max(16px, calc(21 * var(--u))); color: var(--mpv-mute); }
+.mpv-rows { list-style: none; margin-top: calc(40 * var(--u)) !important; }
+.mpv-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  font-size: max(15px, calc(19.5 * var(--u)));
+  line-height: 1.2;
+}
+.mpv-row + .mpv-row { margin-top: calc(28 * var(--u)); }
+.mpv-row span { color: var(--mpv-ink); font-weight: 500; }
+.mpv-row b { font-weight: 400; color: var(--mpv-mute); font-variant-numeric: tabular-nums; }
+.mpv-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: max(3px, calc(4.4 * var(--u)));
+  margin-top: max(10px, calc(13 * var(--u)));
+  background: linear-gradient(var(--mpv-cobalt), var(--mpv-cobalt)) no-repeat 0 0 / calc(var(--v) * 10%) 100%, var(--mpv-track);
+}
+
+/* ---------- mid widths: still two columns. Artwork and rubric on the left, interview on the right ---------- */
+@container mpv (max-width: 1100px) {
+  .mpv-inner { grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); grid-template-rows: auto 1fr; gap: 12px; }
+  .mpv-tile { grid-column: 1; grid-row: 1; min-height: calc((100cqw - 12px) * .41 * 633 / 637); }
+  .mpv-panel { display: contents; }
+  .mpv-review { grid-column: 2; grid-row: 1 / span 2; border: 1px solid var(--mpv-border); padding: 26px 24px 28px; }
+  .mpv-rubric { grid-column: 1; grid-row: 2; border: 1px solid var(--mpv-border); padding: 24px 22px 26px; }
+  .mpv-gap { margin-top: 26px !important; }
+  .mpv-q { margin-top: 12px !important; }
+  .mpv-a { margin-top: 10px !important; }
+  .mpv-rule { margin: 24px 0 22px; }
+  .mpv-fq { margin-top: 10px !important; }
+  .mpv-note { margin-top: 10px !important; }
+  .mpv-score { margin-top: 12px !important; }
+  .mpv-rows { margin-top: 22px !important; }
+  .mpv-row + .mpv-row { margin-top: 20px; }
+}
+
+/* ---------- narrow: stack artwork, interview, then rubric ---------- */
+@container mpv (max-width: 680px) {
+  .mpv-inner { grid-template-columns: 1fr; grid-template-rows: none; gap: 10px; }
+  .mpv-tile, .mpv-review, .mpv-rubric { grid-column: 1; grid-row: auto; }
+  .mpv-tile { min-height: calc(100cqw * 633 / 637); }
+  .mpv-review { padding: 24px 20px 26px; }
+  .mpv-rubric { padding: 22px 20px 24px; }
+  .mpv-q { font-size: 21px; }
+}
+
+/* ---------- live search bar (driven by mocha-preview.js) ---------- */
+.mpv-wave {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+.mpv-wave-run { animation: mpv-wave 1.2s linear infinite; animation-play-state: paused; }
+.mpv.mpv-on .mpv-wave-run { animation-play-state: running; }
+@keyframes mpv-wave { from { transform: translateX(0); } to { transform: translateX(20px); } }
+.mpv-live { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-right: 2px; }
+.mpv-live.mpv-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -.14em;
+  background: var(--mpv-cobalt);
+}
+.mpv-g { transition: opacity .5s ease; }
+.mpv.mpv-on .mpv-g:not(.is-active) { opacity: .38; }
+.mpv.mpv-on .mpv-rubric.is-active .mpv-bar { animation: mpv-fill .9s cubic-bezier(.2, .7, .2, 1) both; }
+.mpv.mpv-on .mpv-rubric.is-active .mpv-row:nth-child(2) .mpv-bar { animation-delay: .08s; }
+.mpv.mpv-on .mpv-rubric.is-active .mpv-row:nth-child(3) .mpv-bar { animation-delay: .16s; }
+.mpv.mpv-on .mpv-rubric.is-active .mpv-row:nth-child(4) .mpv-bar { animation-delay: .24s; }
+@keyframes mpv-fill { from { background-size: 0% 100%, auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .mpv-wave-run, .mpv-bar { animation: none !important; }
+  .mpv-g { transition: none; }
+}

@@ -52,13 +52,7 @@
   aspect-ratio: 637 / 633;
   container: mpvart / inline-size;
 }
-.mpv-sphere {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
+.mpv-sphere { display: block; width: 100%; height: 100%; }
 .mpv-pill {
   /* static transcript highlight, styled like a search bar: 94% of the tile, across the sphere's centre */
   position: absolute;

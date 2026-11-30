@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "@/components/sections/mocha-preview.css";
+import "./mocha-preview.css";
 
 const geist = Geist({
   subsets: ["latin"],

@@ -1,16 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
-import { MochaLockup } from "@/components/MochaLockup";
 import { tracks } from "@/lib/careers";
 import { useInterviewDraft } from "@/components/search/InterviewDraft";
 import { ProductPreview } from "./ProductPreview";
-
-const MountainScene = dynamic(
-  () => import("@/components/mountain/MountainScene").then((mod) => mod.MountainScene),
-  { ssr: false },
-);
 
 const stages = [
   {
@@ -36,7 +29,6 @@ export function LandingPageSections() {
       <HowItWorks />
       <ProductPreview />
       <CareerPathways />
-      <ClosingSection />
     </>
   );
 }
@@ -132,35 +124,3 @@ function CareerPathways() {
   );
 }
 
-function ClosingSection() {
-  const draft = useInterviewDraft();
-
-  return (
-    <section id="close" data-surface="cobalt" className="relative min-h-[78svh] bg-cobalt text-white">
-      <div className="pointer-events-none absolute inset-0">
-        <MountainScene variant="quiet" className="h-full w-full" />
-      </div>
-      <div className="relative z-10 mx-auto flex min-h-[78svh] max-w-[1200px] flex-col justify-between px-5 pb-8 pt-28 sm:px-8">
-        <div>
-          <h2 className="max-w-[12ch] text-[clamp(40px,6vw,76px)] font-medium leading-[0.96] tracking-[-0.045em]">
-            Every interview is progress.
-          </h2>
-          <button
-            type="button"
-            onClick={() => draft.focusSearch()}
-            className="mt-8 bg-white px-4 py-3 text-[14.5px] font-medium text-cobalt hover:bg-ice"
-          >
-            Start practicing
-          </button>
-        </div>
-        <footer className="mt-20 flex flex-wrap items-end justify-between gap-4 border-t border-white/20 pt-5 text-[13px] text-white/75">
-          <MochaLockup />
-          <span>Design prototype</span>
-          <a href="https://usemocha.app" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
-            usemocha.app
-          </a>
-        </footer>
-      </div>
-    </section>
-  );
-}

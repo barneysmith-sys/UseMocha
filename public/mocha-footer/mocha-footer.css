@@ -1,0 +1,136 @@
+/* Mocha · lunar frontier footer. Every rule is scoped to .mf
+   Desktop sizes are in design units (--u): 1u = 1px of the 1902px-wide approved mockup. */
+@font-face { font-family: "MF Montserrat"; src: url("fonts/montserrat-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "MF Montserrat"; src: url("fonts/montserrat-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+.mf {
+  --mf-cobalt: #0002CE;
+  --u: calc(100cqw / 1902);
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--mf-cobalt);
+  color: #fff;
+  font-family: "MF Montserrat", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.mf *, .mf *::before, .mf *::after { box-sizing: border-box; }
+.mf h2, .mf h3, .mf ul, .mf p { margin: 0; padding: 0; }
+.mf ul { list-style: none; }
+.mf a { color: inherit; text-decoration: none; }
+.mf a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* ---------- desktop: the approved 1902 x 827 composition ---------- */
+.mf-top {
+  position: relative;
+  z-index: 3;
+  height: calc(322 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  padding: calc(38 * var(--u)) calc(74 * var(--u)) 0 calc(75 * var(--u));
+}
+.mf-title {
+  font-size: calc(81 * var(--u));
+  line-height: .925;
+  font-weight: 600;
+  letter-spacing: -.028em;
+  max-width: 9.8em;
+}
+.mf-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(43 * var(--u));
+  margin-left: calc(2 * var(--u));
+  width: calc(335 * var(--u));
+  height: calc(74 * var(--u));
+  background: #fff;
+  color: var(--mf-cobalt) !important;
+  font-size: calc(33 * var(--u));
+  font-weight: 600;
+  letter-spacing: -.01em;
+  transition: background-color .2s;
+}
+.mf-cta:hover { background: #E8EAFF; }
+.mf-side { width: calc(493 * var(--u)); padding-top: calc(10 * var(--u)); }
+.mf-nav { display: grid; grid-template-columns: calc(292 * var(--u)) 1fr; }
+.mf-col h3 { font-size: calc(32 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -.01em; }
+.mf-col ul { margin-top: calc(14 * var(--u)); }
+.mf-col li { font-size: calc(27 * var(--u)); line-height: calc(46 * var(--u)); white-space: nowrap; font-weight: 500; letter-spacing: -.005em; }
+.mf-col a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.mf-attr { margin-top: calc(18 * var(--u)); }
+.mf-attr li { display: flex; align-items: center; gap: calc(30 * var(--u)); height: calc(52 * var(--u)); font-size: calc(22 * var(--u)); font-weight: 500; }
+.mf-mark { width: calc(46 * var(--u)); display: flex; justify-content: center; flex: none; }
+.mf-mark img { width: 100%; height: auto; display: block; }
+
+.mf-art { position: relative; z-index: 1; }
+.mf-stage { position: relative; width: 100%; aspect-ratio: 1902 / 410; overflow: hidden; }
+.mf-layer { position: absolute; inset: 0; will-change: transform; }
+.mf-img, .mf-trail { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mf-trailwalkers {
+  position: absolute; inset: 0;
+  /* the far end of the trail drops behind a ridge: walkers below this line are hidden */
+  clip-path: polygon(0 0, 100% 0, 100% 48.8%, 54.7% 50%, 54.4% 100%, 0 100%);
+}
+.mf-walker {
+  --f: 0; --dir: 1;
+  position: absolute;
+  left: calc(var(--x) / 1902 * 100%);
+  top: calc((var(--y) - 322) / 410 * 100%);
+  height: calc(var(--h) / 410 * 100%);
+  aspect-ratio: 20 / 38;
+  transform: translate(-50%, -98%) scaleX(var(--dir));
+  background: url("assets/astronaut/astronaut-sprite.png") no-repeat;
+  background-size: 700% 100%;
+  background-position: calc(var(--f) * 100% / 6) 0;   /* sprite frame: 0 = stand, 1..6 = walk cycle */
+}
+
+.mf-bottom {
+  position: relative;
+  z-index: 2;
+  margin: calc(4 * var(--u)) calc(28 * var(--u)) 0;
+  border-top: max(1px, calc(2 * var(--u))) solid #fff;
+  height: calc(91 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(40 * var(--u)) 0 calc(45 * var(--u));
+}
+.mf-brand { display: flex; align-items: center; gap: calc(22 * var(--u)); }
+.mf-brand img { width: calc(52 * var(--u)); height: auto; display: block; }
+.mf-brand span { font-size: calc(31 * var(--u)); font-weight: 500; letter-spacing: .42em; }
+.mf-legal { display: flex; gap: calc(62 * var(--u)); }
+.mf-legal li { font-size: calc(24 * var(--u)); font-weight: 500; }
+
+/* ---------- tablet: same order, readable sizes, art below the copy ---------- */
+@container (max-width: 1000px) {
+  .mf-top { height: auto; padding: 48px 32px 8px; gap: 32px; }
+  .mf-title { font-size: clamp(34px, 6cqw, 52px); }
+  .mf-cta { margin: 24px 0 0; width: auto; height: 52px; padding: 0 26px; font-size: 18px; }
+  .mf-side { width: auto; padding-top: 4px; }
+  .mf-nav { grid-template-columns: auto auto; gap: 0 44px; }
+  .mf-col h3 { font-size: 18px; }
+  .mf-col ul { margin-top: 12px; }
+  .mf-col li { font-size: 16px; line-height: 30px; }
+  .mf-attr { margin-top: 14px; }
+  .mf-attr li { font-size: 14px; height: 32px; gap: 14px; }
+  .mf-mark { width: 26px; }
+  .mf-art { margin-top: -2cqw; }
+  .mf-bottom { margin: 0 20px; height: 64px; padding: 0 8px; }
+  .mf-brand { gap: 12px; }
+  .mf-brand img { width: 34px; }
+  .mf-brand span { font-size: 18px; }
+  .mf-legal { gap: 28px; }
+  .mf-legal li { font-size: 15px; }
+}
+
+/* ---------- mobile: stack, attribution under the nav, art framed on the trail ---------- */
+@container (max-width: 640px) {
+  .mf-top { flex-direction: column; padding: 40px 20px 8px; gap: 36px; }
+  .mf-title { font-size: clamp(32px, 10cqw, 44px); }
+  .mf-nav { gap: 0 40px; }
+  .mf-art { margin-top: 4px; overflow: hidden; }
+  /* frame design x ~610..1240: the trail and both trail walkers */
+  .mf-stage { width: 300%; margin-left: -95.9%; }
+  .mf-bottom { margin: 0 16px; padding: 0 4px; }
+}

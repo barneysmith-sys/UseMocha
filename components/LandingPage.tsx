@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { ChooseInterview } from "@/components/search/ChooseInterview";
 import { InterviewDraftProvider, useInterviewDraft } from "@/components/search/InterviewDraft";
 import { LandingPageSections } from "@/components/sections/LandingPageSections";
+import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 
 export function LandingPage() {
@@ -30,6 +31,7 @@ function Page() {
         <ChooseInterview />
         <LandingPageSections />
       </main>
+      <SiteFooter />
     </>
   );
 }

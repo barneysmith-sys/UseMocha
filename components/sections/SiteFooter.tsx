@@ -114,10 +114,10 @@ export function SiteFooter() {
           </a>
           <ul className="mf-legal">
             <li>
-              <a href="/legal.html">Privacy</a>
+              <a href="/privacy">Privacy</a>
             </li>
             <li>
-              <a href="/legal.html">Terms</a>
+              <a href="/terms">Terms</a>
             </li>
           </ul>
         </div>

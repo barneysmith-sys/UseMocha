@@ -22,7 +22,10 @@
     <loc>https://usemocha.app/universities.html</loc>
   </url>
   <url>
-    <loc>https://usemocha.app/legal.html</loc>
+    <loc>https://usemocha.app/privacy</loc>
+  </url>
+  <url>
+    <loc>https://usemocha.app/terms</loc>
   </url>
   <url>
     <loc>https://usemocha.app/dashboard.html</loc>

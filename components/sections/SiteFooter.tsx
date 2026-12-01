@@ -101,7 +101,6 @@ export function SiteFooter() {
             </div>
             <div className="mf-layer" data-layer="fore">
               <img className="mf-img" src="/mocha-footer/assets/terrain/foreground.png" alt="" width={1902} height={410} decoding="async" />
-              <i className="mf-walker" data-walker="ledge" style={{ ["--x" as string]: 282, ["--y" as string]: 638, ["--h" as string]: 78, ["--f" as string]: 0 }} />
               <i className="mf-walker" data-walker="ridge" style={{ ["--x" as string]: 1578, ["--y" as string]: 490, ["--h" as string]: 44, ["--f" as string]: 0, ["--dir" as string]: -1 }} />
             </div>
           </div>
@@ -114,10 +113,10 @@ export function SiteFooter() {
           </a>
           <ul className="mf-legal">
             <li>
-              <a href="/legal.html">Privacy</a>
+              <a href="/privacy">Privacy</a>
             </li>
             <li>
-              <a href="/legal.html">Terms</a>
+              <a href="/terms">Terms</a>
             </li>
           </ul>
         </div>

@@ -18,9 +18,6 @@
   var STRIDE_CELLS = 20.47;            // foot travel per cycle in sprite cells (sprite is 38 cells tall)
   var WALK_FRAMES = 6;
 
-  // Ledge walker (foreground left): slow steps along the ledge, then pauses.
-  var LEDGE = { ground: [[236, 636], [282, 638], [320, 639], [340, 642]], h: 78, pace: 0.48,
-    route: [['pause', 0.4], ['walk', 334], ['pause', 2.6], ['walk', 258], ['pause', 2.2], ['walk', 282], ['pause', 1.8]] };
   // Ridge walker (right): a short walk along the ridge top, then pauses.
   var RIDGE = { ground: [[1546, 491], [1578, 490], [1610, 488], [1634, 487]], h: 44, pace: 0.6,
     route: [['pause', 1.2], ['walk', 1552], ['pause', 2.4], ['walk', 1630], ['pause', 2.6], ['walk', 1578], ['pause', 1.4]] };
@@ -118,7 +115,7 @@
     var walkers = {};
     Array.prototype.forEach.call(root.querySelectorAll('.mf-walker'), function (el) { walkers[el.getAttribute('data-walker')] = el; });
 
-    var ledgeR = buildRoute(LEDGE, 282, 1), ridgeR = buildRoute(RIDGE, 1578, -1), TR = buildTrail();
+    var ridgeR = buildRoute(RIDGE, 1578, -1), TR = buildTrail();
     var trailOffsets = {};
     Object.keys(TRAIL_WALKERS).forEach(function (k) { trailOffsets[k] = TR.t[trailIndexNear(TR, TRAIL_WALKERS[k].at)]; });
 
@@ -149,7 +146,6 @@
       }
       var w = t - WALK_START;
       if (w > 0) {
-        setWalker('ledge', routeAt(ledgeR, LEDGE, w + 0));
         setWalker('ridge', routeAt(ridgeR, RIDGE, Math.max(0, w - 0.9)));
         Object.keys(TRAIL_WALKERS).forEach(function (k, i) { setWalker(k, trailAt(TR, trailOffsets[k] + Math.max(0, w - i * 0.5))); });
       }

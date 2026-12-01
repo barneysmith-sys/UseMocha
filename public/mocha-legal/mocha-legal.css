@@ -1,0 +1,262 @@
+/* Mocha · Privacy / Terms. Every rule is scoped to .ml
+   Header art is 1923 × 400. Live HTML titles sit where the mockup titles sat. */
+html:has(.ml),
+body:has(.ml) {
+  background: #fff;
+}
+
+.ml {
+  min-height: 100vh;
+  background: #fff;
+  color: #0b1220;
+}
+
+.ml *,
+.ml *::before,
+.ml *::after {
+  box-sizing: border-box;
+}
+
+.ml-hero {
+  --ml-cobalt: #0008e5;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1923 / 400;
+  min-height: 188px;
+  background: var(--ml-cobalt);
+  overflow: hidden;
+  color: #fff;
+}
+
+.ml-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ml-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--ml-cobalt) 0%,
+    color-mix(in srgb, var(--ml-cobalt) 82%, transparent) 28%,
+    transparent 52%
+  );
+  pointer-events: none;
+}
+
+.ml-hero-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(20px, 3.38vw, 65px);
+}
+
+.ml-title {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(28px, 2.96vw, 57px);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  text-shadow: 0 1px 0 rgba(0, 0, 40, 0.18);
+}
+
+.ml-body {
+  background: #fff;
+  padding: clamp(40px, 6vw, 72px) 24px 88px;
+}
+
+.ml-prose {
+  max-width: 42rem;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #0b1220;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ml-prose > * + * {
+  margin-top: 1.05em;
+}
+
+.ml-prose h2 {
+  margin-top: 2.1em;
+  margin-bottom: 0.45em;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.ml-prose code {
+  font-size: 0.88em;
+  background: #f6f7f9;
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ml-prose p {
+  margin: 0;
+}
+
+.ml-prose h3 {
+  margin-top: 1.4em;
+  margin-bottom: 0.35em;
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.ml-prose a {
+  color: #0754ff;
+  text-underline-offset: 0.14em;
+}
+
+.ml-prose ul,
+.ml-prose ol {
+  margin: 0.4em 0 0;
+  padding-left: 1.25em;
+}
+
+.ml-prose li + li {
+  margin-top: 0.35em;
+}
+
+.ml-prose li ul,
+.ml-prose li ol {
+  margin-top: 0.35em;
+}
+
+.ml-short {
+  font-size: 15px;
+  color: #3d4659;
+}
+
+.ml-toc {
+  padding: 0;
+  list-style: none;
+}
+
+.ml-toc li {
+  margin-top: 0.28em;
+}
+
+.ml-toc a {
+  text-decoration: none;
+}
+
+.ml-toc a:hover {
+  text-decoration: underline;
+}
+
+.ml-tablewrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 0.8em;
+}
+
+.ml-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.ml-prose th,
+.ml-prose td {
+  border: 1px solid #e4e7ee;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ml-prose th {
+  background: #f6f7f9;
+  font-weight: 600;
+}
+
+.ml-flag {
+  background: #fff4cc;
+  padding: 0 0.18em;
+}
+
+.ml-prose a:hover {
+  opacity: 0.82;
+}
+
+.ml-kicker {
+  margin: 0 0 1.4em;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5e6779;
+}
+
+.ml-note {
+  padding: 16px 18px;
+  background: #f6f7f9;
+  border-left: 3px solid #0754ff;
+}
+
+.ml-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 3.2em;
+  padding-top: 1.4em;
+  border-top: 1px solid #e4e7ee;
+  font-size: 14px;
+}
+
+.ml-end a,
+.ml-end span {
+  color: #3d4659;
+  text-decoration: none;
+}
+.ml-end span {
+  color: #0b1220;
+}
+
+.ml-end a:hover {
+  color: #0b1220;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+@media (max-width: 720px) {
+  .ml-hero {
+    aspect-ratio: auto;
+    height: 200px;
+  }
+
+  .ml-art {
+    object-position: 88% 50%;
+  }
+
+  .ml-hero-fade {
+    background: linear-gradient(
+      90deg,
+      var(--ml-cobalt) 0%,
+      color-mix(in srgb, var(--ml-cobalt) 88%, transparent) 42%,
+      transparent 72%
+    );
+  }
+
+  .ml-title {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+}

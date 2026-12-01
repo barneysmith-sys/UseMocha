@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/app", destination: "/app.html" }];
   },
+  async redirects() {
+    return [{ source: "/legal.html", destination: "/privacy", permanent: false }];
+  },
 };
 
 export default nextConfig;

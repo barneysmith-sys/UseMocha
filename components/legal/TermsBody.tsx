@@ -1,15 +1,10 @@
-import { DraftBanner, Flag, OpenQuestions } from "./LegalReview";
+import { Flag } from "./LegalReview";
 import { LegalEndNav } from "./LegalDoc";
 
 export function TermsBody() {
   return (
     <>
-      <p className="ml-kicker">
-        Last updated{" "}
-        <Flag>[publication date — set when these pages go live]</Flag> · Draft
-        for review
-      </p>
-      <DraftBanner />
+      <p className="ml-kicker">Last updated December 1, 2026</p>
 
       <h2>Agreement to terms</h2>
       <p>
@@ -51,10 +46,10 @@ export function TermsBody() {
         local laws.
       </p>
       <p>
-        This draft was prepared from Termly’s Terms and Conditions Generator
-        and adapted to what Mocha actually offers. Unused Termly options
-        (mobile app stores, in-site reviews, advertisers, offer walls, and
-        payments) were not included.
+        These Terms of Use were prepared from Termly’s Terms and Conditions
+        Generator and adapted to what Mocha actually offers. Unused Termly
+        options (mobile app stores, in-site reviews, advertisers, offer walls,
+        and payments) were not included.
       </p>
 
       <h2>Eligibility</h2>
@@ -611,7 +606,6 @@ export function TermsBody() {
         <a href="mailto:help@usemocha.app">help@usemocha.app</a>
       </p>
 
-      <OpenQuestions />
       <LegalEndNav current="terms" />
     </>
   );

@@ -1,15 +1,10 @@
-import { DraftBanner, Flag, OpenQuestions, PrivacyRepoNotes } from "./LegalReview";
+import { Flag } from "./LegalReview";
 import { LegalEndNav } from "./LegalDoc";
 
 export function PrivacyBody() {
   return (
     <>
-      <p className="ml-kicker">
-        Last updated{" "}
-        <Flag>[publication date — set when these pages go live]</Flag> · Draft
-        for review
-      </p>
-      <DraftBanner />
+      <p className="ml-kicker">Last updated December 1, 2026</p>
 
       <p>
         Mocha is an independent project operated by Barney J. Smith (“Company,”
@@ -41,7 +36,7 @@ export function PrivacyBody() {
         <a href="mailto:help@usemocha.app">help@usemocha.app</a>.
       </p>
       <p>
-        This draft was prepared from Termly’s Privacy Policy Generator and
+        This notice was prepared from Termly’s Privacy Policy Generator and
         filled in from Mocha’s current product. It is not legal advice.
       </p>
 
@@ -152,8 +147,6 @@ export function PrivacyBody() {
           <a href="#review-data">How can you review, update, or delete the data we collect from you?</a>
         </li>
       </ol>
-
-      <PrivacyRepoNotes />
 
       <h2 id="collect">1. What information do we collect?</h2>
       <h3>Personal information you disclose to us</h3>
@@ -807,7 +800,6 @@ export function PrivacyBody() {
         delete copies Google Gemini already processed for a live round.
       </p>
 
-      <OpenQuestions />
       <LegalEndNav current="privacy" />
     </>
   );

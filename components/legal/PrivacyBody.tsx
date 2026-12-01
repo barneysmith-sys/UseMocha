@@ -5,13 +5,15 @@ export function PrivacyBody() {
   return (
     <>
       <p className="ml-kicker">
-        Last updated <Flag>[Date]</Flag> · Draft for review
+        Last updated{" "}
+        <Flag>[publication date — set when these pages go live]</Flag> · Draft
+        for review
       </p>
       <DraftBanner />
 
       <p>
-        This privacy notice for <Flag>[Legal entity name]</Flag> (doing business
-        as Mocha) (“Company,” “we,” “us,” or “our”), describes how and why we
+        Mocha is an independent project operated by Barney J. Smith (“Company,”
+        “we,” “us,” or “our”). This privacy notice describes how and why we
         might collect, store, use, and/or share (“process”) your information
         when you use our services (“Services”), such as when you:
       </p>
@@ -36,8 +38,7 @@ export function PrivacyBody() {
         understand your privacy rights and choices. If you do not agree with our
         policies and practices, please do not use our Services. If you still
         have any questions or concerns, please contact us at{" "}
-        <a href="mailto:help@usemocha.app">help@usemocha.app</a>{" "}
-        <Flag>[confirm email]</Flag>.
+        <a href="mailto:help@usemocha.app">help@usemocha.app</a>.
       </p>
       <p>
         This draft was prepared from Termly’s Privacy Policy Generator and
@@ -60,8 +61,9 @@ export function PrivacyBody() {
         <li>
           <strong>Do we process any sensitive personal information?</strong> We
           process microphone audio during a voice interview in order to
-          transcribe it. We do not collect health data, government IDs, precise
-          GPS, or payment card numbers. <Flag>[confirm audio vs biometric]</Flag>
+          transcribe it. We treat that as audio information, not a stored
+          voiceprint. We do not collect health data, government IDs, precise
+          GPS, or payment card numbers.
         </li>
         <li>
           <strong>Do you receive any information from third parties?</strong> If
@@ -89,7 +91,7 @@ export function PrivacyBody() {
         <li>
           <strong>How do I exercise my rights?</strong> Email{" "}
           <a href="mailto:help@usemocha.app">help@usemocha.app</a>. There is no
-          DSAR form in the product today. <Flag>[DSAR Form URL]</Flag>
+          DSAR form in the product today.
         </li>
       </ul>
 
@@ -185,9 +187,9 @@ export function PrivacyBody() {
       <p>
         <strong>Sensitive information.</strong> During a voice interview we
         process microphone audio long enough to transcribe your answer. We do
-        not otherwise process sensitive personal information such as health
-        data, racial or ethnic origin, precise GPS, government identification,
-        or payment card numbers. <Flag>[confirm]</Flag>
+        not create or store a voiceprint. We do not otherwise process sensitive
+        personal information such as health data, racial or ethnic origin,
+        precise GPS, government identification, or payment card numbers.
       </p>
       <p>
         <strong>Payment data.</strong> Mocha does not collect payment instrument
@@ -236,8 +238,8 @@ export function PrivacyBody() {
         </li>
       </ul>
       <p>
-        There is no separate Cookie Notice URL in the product. Cookie use is
-        described in section 6. <Flag>[Cookie Notice URL]</Flag>
+        There is no separate Cookie Notice page. Cookie use is described in
+        section 6.
       </p>
 
       <h3>What Mocha processes versus what Mocha stores</h3>
@@ -247,12 +249,16 @@ export function PrivacyBody() {
       <ul>
         <li>
           <strong>Processed, not stored by Mocha (current interview room).</strong>{" "}
-          Microphone audio is captured in the browser and, in live voice mode,
-          streamed to Google Gemini to produce a transcript. Typed or
-          transcribed answers, follow-up questions, scores, and feedback sit in
-          the page’s memory for that round. Closing the tab ends that copy on
-          Mocha’s side. Gemini still receives the audio or transcript in order
-          to run the round.
+          Microphone audio is captured in the browser. In live voice mode it is
+          streamed as 16 kHz PCM to Google Gemini over a WebSocket to produce a
+          transcript. If live voice is unavailable, the browser’s Speech
+          Recognition API transcribes in the browser; in Chrome that audio is
+          sent to Google’s speech service, not to Mocha. Typed answers never
+          use the microphone. Typed or transcribed answers, follow-up
+          questions, scores, and feedback sit in the page’s memory for that
+          round. Closing the tab ends that copy on Mocha’s side. Gemini still
+          receives live audio or, after the round, the transcript text posted
+          to <code>/api/grade</code>.
         </li>
         <li>
           <strong>Stored in your browser.</strong> If you sign in, Mocha keeps
@@ -263,8 +269,10 @@ export function PrivacyBody() {
         <li>
           <strong>Stored on Mocha’s account database if you use the legacy
           app while signed in.</strong> Question text, score, date, and role
-          may be written to the Supabase <code>sessions</code> table. The
-          Next.js interview room does not write that table.
+          may be written to the Supabase <code>sessions</code> table. That
+          table exists in production. The Next.js interview room does not write
+          it. There is no in-product delete for those rows; signing out only
+          clears the local session token.
         </li>
       </ul>
 
@@ -316,8 +324,7 @@ export function PrivacyBody() {
       </p>
       <p>
         Mocha does not currently send marketing email campaigns from this
-        codebase. If that starts, we will need an unsubscribe path.{" "}
-        <Flag>[marketing]</Flag>
+        codebase. If that starts, we will need an unsubscribe path.
       </p>
 
       <h2 id="bases">3. What legal bases do we rely on to process your information?</h2>
@@ -335,7 +342,8 @@ export function PrivacyBody() {
           <strong>Consent.</strong> For example, microphone permission in the
           browser, Google sign-in, and analytics cookies where consent is
           required. You can withdraw consent by blocking the microphone, signing
-          out, or contacting us. <Flag>[cookie consent banner not built]</Flag>
+          out, or contacting us. There is no cookie-consent banner in the
+          product today.
         </li>
         <li>
           <strong>Performance of a contract.</strong> To provide the interview
@@ -375,7 +383,15 @@ export function PrivacyBody() {
       <ul>
         <li>
           <strong>AI / model providers.</strong> Google Gemini, for live audio
-          transcription, follow-ups, scoring, and spoken questions.
+          transcription, follow-ups, scoring, and spoken questions. Live voice
+          uses <code>gemini-3.8-live</code> (Charon) over a WebSocket. Grading
+          uses <code>/api/grade</code> with a text prompt. Both use the same
+          server-side <code>GEMINI_API_KEY</code>. Google’s unpaid Gemini API
+          terms may allow Google to train on prompts and outputs; paid use is
+          covered by Google’s paid data-protection terms, with
+          abuse-monitoring logs typically retained about 55 days. Whether
+          Mocha’s Google Cloud project is on a paid plan is not visible in this
+          repo. <Flag>[confirm paid vs unpaid Gemini]</Flag>
         </li>
         <li>
           <strong>Cloud computing and website hosting.</strong> Vercel hosts the
@@ -449,7 +465,7 @@ export function PrivacyBody() {
       </p>
       <p>
         There is no cookie preference center and no Cookie Notice page.{" "}
-        <Flag>[Cookie Notice URL]</Flag>
+        <Flag>[keep Analytics / add a banner?]</Flag>
       </p>
       <p>
         You can refuse cookies in your browser. Blocking them may sign you out
@@ -478,15 +494,15 @@ export function PrivacyBody() {
       <p>
         Mocha is hosted on Vercel. Authentication uses Supabase. Interview
         audio and transcripts are sent to Google Gemini. Those providers
-        commonly process data in the United States.{" "}
-        <Flag>[confirm countries / regions]</Flag>
+        commonly process data in the United States.
       </p>
       <p>
         If you are in the EEA or UK, those countries may not have the same data
         protection laws as your own. This draft does not claim Standard
         Contractual Clauses, Binding Corporate Rules, or Privacy Shield. Those
-        Termly options need documents we do not have.{" "}
-        <Flag>[SCCs / BCRs / DPA]</Flag>
+        Termly options need documents we do not have. Gemini’s own terms also
+        require that EEA, UK, and Switzerland users be 18+ and on Google’s Paid
+        Services. <Flag>[SCCs / DPA if serving EEA/UK]</Flag>
       </p>
 
       <h2 id="retain">9. How long do we keep your information?</h2>
@@ -503,19 +519,25 @@ export function PrivacyBody() {
         </li>
         <li>
           Account: until you ask us to delete it, or you sign out and clear
-          site data. <Flag>[retention period]</Flag>
+          site data. Signing out does not by itself delete server-side account
+          records.
         </li>
         <li>
           Legacy score history: in <code>localStorage</code> until you clear it;
-          in Supabase <code>sessions</code> until deleted.{" "}
-          <Flag>[confirm production deletion]</Flag>
+          in the production Supabase <code>sessions</code> table until someone
+          deletes the row. This repo has no sessions DELETE path.
         </li>
         <li>
-          Gemini: Google’s retention for API audio and prompts is not
-          configured in this repo. <Flag>[Google data-use / retention]</Flag>
+          Gemini: Google retains prompts, audio, and outputs under Google’s
+          Gemini API terms. Unpaid use may allow training; paid use typically
+          retains abuse-monitoring logs for about 55 days. Mocha does not
+          configure a shorter Google retention in this repo.{" "}
+          <Flag>[confirm paid vs unpaid Gemini]</Flag>
         </li>
         <li>
-          Rate-limit counters: up to 24 hours if Vercel KV is enabled.
+          Rate-limit counters: up to 24 hours (TTL 86400 seconds, 25 requests
+          per IP per day) if Vercel KV is enabled in production.{" "}
+          <Flag>[confirm KV env vars]</Flag>
         </li>
         <li>
           In-memory TTS cache of interviewer questions: per server instance,
@@ -545,16 +567,14 @@ export function PrivacyBody() {
       <h2 id="minors">11. Do we collect information from minors?</h2>
       <p className="ml-short">
         <em>In Short:</em> We do not knowingly collect data from or market to
-        children under 18 years of age. <Flag>[age decision]</Flag>
+        children under 18 years of age.
       </p>
       <p>
-        There is no age gate in the product. This draft follows Termly’s 18+
-        option until you choose otherwise. By using the Services, you represent
-        that you are at least 18, or that you are the parent or guardian of a
-        minor and consent to that minor’s use of the Services. If we learn that
-        we collected personal information from a child under 18, we will
-        deactivate the account and delete the data we can. If you become aware
-        of such data, contact us at{" "}
+        The Services are for users who are at least 18. There is no age gate in
+        the product today, but by using the Services you represent that you are
+        at least 18. If we learn that we collected personal information from
+        anyone under 18, we will deactivate the account and delete the data we
+        can. If you become aware of such data, contact us at{" "}
         <a href="mailto:help@usemocha.app">help@usemocha.app</a>.
       </p>
 
@@ -652,8 +672,8 @@ export function PrivacyBody() {
               <td>E. Biometric information</td>
               <td>Voiceprints</td>
               <td>
-                No. We do not create or store voiceprints.{" "}
-                <Flag>[confirm]</Flag>
+                No. We do not create or store voiceprints. Live microphone
+                audio is category H below.
               </td>
             </tr>
             <tr>
@@ -702,21 +722,21 @@ export function PrivacyBody() {
       </div>
       <p>
         Retention for each category: see section 9. Per-category periods are
-        not separately configured. <Flag>[retention periods]</Flag>
+        not separately configured.
       </p>
       <p>
         We do not sell personal information for money. Google Analytics on some
         pages may be “sharing” under California law. There is no “Do Not Sell or
         Share” link and no cookie preference center.{" "}
-        <Flag>[opt-out / sharing decision]</Flag>
+        <Flag>[keep Analytics / add a Do Not Sell link?]</Flag>
       </p>
       <p>
         To exercise California rights, email{" "}
         <a href="mailto:help@usemocha.app">help@usemocha.app</a>. We will need
         to verify your identity. We will not discriminate against you for
         exercising these rights. Mocha does not offer a financial incentive for
-        the sale of personal information. There is no metrics URL for CCPA
-        requests. <Flag>[Metrics URL]</Flag>
+        the sale of personal information. There is no published metrics URL for
+        CCPA requests.
       </p>
 
       <h2 id="virginia">15. Do Virginia residents have specific privacy rights?</h2>
@@ -729,7 +749,7 @@ export function PrivacyBody() {
         of personal data you provided, and the right to opt out of targeted
         advertising, sale, or certain profiling. Mocha does not sell personal
         data for money. Analytics on some pages may be targeted advertising
-        under some laws. <Flag>[opt-out]</Flag>
+        under some laws. <Flag>[keep Analytics / add an opt-out?]</Flag>
       </p>
       <p>
         Email <a href="mailto:help@usemocha.app">help@usemocha.app</a> to
@@ -750,15 +770,16 @@ export function PrivacyBody() {
 
       <h2 id="contact">17. How can you contact us about this notice?</h2>
       <p>
-        Email <a href="mailto:help@usemocha.app">help@usemocha.app</a>{" "}
-        <Flag>[confirm]</Flag>. There is no Data Protection Officer named in
-        the repo. Postal address, phone, EEA representative, and UK
-        representative are not in the product. <Flag>[address / DPO / reps]</Flag>
+        Email <a href="mailto:help@usemocha.app">help@usemocha.app</a>. Mocha is
+        an independent project operated by Barney J. Smith. There is no Data
+        Protection Officer named in the repo. Postal address, phone, EEA
+        representative, and UK representative are not in the product.{" "}
+        <Flag>[mailing address]</Flag>
       </p>
       <p>
-        <Flag>[Legal entity name]</Flag>
+        Barney J. Smith
         <br />
-        Attn: Privacy
+        Attn: Privacy — Mocha
         <br />
         <Flag>[Street address]</Flag>
         <br />
@@ -777,7 +798,8 @@ export function PrivacyBody() {
       <h2 id="review-data">18. How can you review, update, or delete the data we collect from you?</h2>
       <p>
         Email <a href="mailto:help@usemocha.app">help@usemocha.app</a>. There is
-        no DSAR form. <Flag>[DSAR Form URL]</Flag>
+        no DSAR form. Signing out clears the local session token; it does not
+        delete legacy Supabase <code>sessions</code> rows.
       </p>
       <p>
         You can also sign out, clear this site’s data in your browser, and

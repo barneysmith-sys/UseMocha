@@ -5,16 +5,18 @@ export function TermsBody() {
   return (
     <>
       <p className="ml-kicker">
-        Last updated <Flag>[Date]</Flag> · Draft for review
+        Last updated{" "}
+        <Flag>[publication date — set when these pages go live]</Flag> · Draft
+        for review
       </p>
       <DraftBanner />
 
       <h2>Agreement to terms</h2>
       <p>
         These Terms of Use constitute a legally binding agreement made between
-        you, whether personally or on behalf of an entity (“you”) and{" "}
-        <Flag>[Legal entity name]</Flag> (“we,” “us,” or “our”), concerning
-        your access to and use of{" "}
+        you, whether personally or on behalf of an entity (“you”) and Mocha, an
+        independent project operated by Barney J. Smith (“we,” “us,” or “our”),
+        concerning your access to and use of{" "}
         <a href="https://usemocha.app">https://usemocha.app</a> as well as any
         other media form, media channel, or website related, linked, or
         otherwise connected thereto (collectively, the “Site”).
@@ -58,12 +60,11 @@ export function TermsBody() {
       <h2>Eligibility</h2>
       <p>
         The Site is intended for users who are at least 18 years old. Persons
-        under the age of 18 are not permitted to register for the Site.{" "}
-        <Flag>[Termly also offered a 13+ option with parental consent. Choose.]</Flag>
+        under the age of 18 are not permitted to register for or use the Site.
       </p>
       <p>
-        There is no age check in the product today. University students using
-        Mocha may be under 18. This clause needs a decision before publication.
+        There is no age check in the product today. By using the Site you
+        represent that you are at least 18.
       </p>
 
       <h2>The service</h2>
@@ -129,14 +130,7 @@ export function TermsBody() {
           You have the legal capacity and you agree to comply with these Terms
           of Use
         </li>
-        <li>
-          You are not under the age of 13
-        </li>
-        <li>
-          You are not a minor in the jurisdiction in which you reside, or if a
-          minor, you have received parental permission to use the Site{" "}
-          <Flag>[align with eligibility]</Flag>
-        </li>
+        <li>You are at least 18 years of age</li>
         <li>
           You will not access the Site through automated or non-human means,
           whether through a bot, script, or otherwise, except for ordinary
@@ -326,22 +320,21 @@ export function TermsBody() {
         personal data that differ from those in the United States, then through
         your continued use of the Site you are transferring your data to the
         United States, and you consent to have your data transferred to and
-        processed in the United States. <Flag>[confirm hosting regions]</Flag>
+        processed in the United States.
       </p>
       <p>
-        We do not knowingly accept, request, or solicit information from
-        children or knowingly market to children. If we receive actual knowledge
-        that anyone under the age of 13 has provided personal information to us
-        without verifiable parental consent, we will delete that information as
-        quickly as is reasonably practical. <Flag>[align with 18 vs 13]</Flag>
+        The Site is for users 18 and older. We do not knowingly accept, request,
+        or solicit information from children or knowingly market to children. If
+        we receive actual knowledge that anyone under 18 has provided personal
+        information to us, we will delete that information as quickly as is
+        reasonably practical.
       </p>
 
       <h2>Copyright complaints</h2>
       <p>
         If you believe that any material available on or through the Site
         infringes upon any copyright you own or control, please notify us at{" "}
-        <a href="mailto:help@usemocha.app">help@usemocha.app</a>{" "}
-        <Flag>[Designated Copyright Agent]</Flag>. Include:
+        <a href="mailto:help@usemocha.app">help@usemocha.app</a>. Include:
       </p>
       <ul>
         <li>Your physical or electronic signature</li>
@@ -422,68 +415,22 @@ export function TermsBody() {
 
       <h2>Dispute resolution</h2>
       <p>
-        <Flag>
-          [Termly offered three options: courts only; informal negotiation then
-          AAA arbitration; or arbitration only. Draft below is option 2, for
-          review.]
-        </Flag>
-      </p>
-      <h3>Informal negotiations</h3>
-      <p>
-        To expedite resolution and control the cost of any dispute, controversy,
-        or claim related to these Terms of Use (each a “Dispute”) brought by
-        either you or us (individually a “Party” and collectively the
-        “Parties”), the Parties agree to first attempt to negotiate any Dispute
-        (except those Disputes expressly provided below) informally for at least{" "}
-        <Flag>[30]</Flag> days before initiating arbitration. Such informal
-        negotiations commence upon written notice from one Party to the other
-        Party.
-      </p>
-      <h3>Binding arbitration</h3>
-      <p>
-        If the Parties are unable to resolve a Dispute through informal
-        negotiations, the Dispute (except those Disputes expressly excluded
-        below) will be finally and exclusively resolved by binding arbitration.
-        YOU UNDERSTAND THAT WITHOUT THIS PROVISION, YOU WOULD HAVE THE RIGHT TO
-        SUE IN COURT AND HAVE A JURY TRIAL.
+        Any legal action of whatever nature brought by either you or us
+        (collectively, the “Parties” and individually, a “Party”) shall be
+        commenced or prosecuted in the state and federal courts located in{" "}
+        <Flag>[name of county]</Flag> County, <Flag>[name of state]</Flag>, and
+        the Parties hereby consent to, and waive all defenses of lack of
+        personal jurisdiction and forum non conveniens with respect to venue and
+        jurisdiction in such state and federal courts.
       </p>
       <p>
-        The arbitration shall be commenced and conducted under the Commercial
-        Arbitration Rules of the American Arbitration Association (“AAA”) and,
-        where appropriate, the AAA’s Supplementary Procedures for Consumer
-        Related Disputes, both of which are available at{" "}
-        <a href="https://www.adr.org">www.adr.org</a>.
+        Application of the United Nations Convention on Contracts for the
+        International Sale of Goods and the Uniform Computer Information
+        Transaction Act (UCITA) are excluded from these Terms of Use.
       </p>
       <p>
-        Except where otherwise required by the applicable AAA rules or
-        applicable law, the arbitration will take place in{" "}
-        <Flag>[name of county]</Flag> County, <Flag>[name of state]</Flag>.
-      </p>
-      <p>
-        In no event shall any Dispute brought by either Party related in any way
-        to the Site be commenced more than <Flag>[one]</Flag> year after the
-        cause of action arose.
-      </p>
-      <h3>Restrictions</h3>
-      <p>
-        The Parties agree that any arbitration shall be limited to the Dispute
-        between the Parties individually. To the full extent permitted by law,
-        (a) no arbitration shall be joined with any other proceeding; (b) there
-        is no right or authority for any Dispute to be arbitrated on a
-        class-action basis or to utilize class action procedures; and (c) there
-        is no right or authority for any Dispute to be brought in a purported
-        representative capacity on behalf of the general public or any other
-        persons. <Flag>[class waiver]</Flag>
-      </p>
-      <h3>Exceptions</h3>
-      <p>
-        The Parties agree that the following Disputes are not subject to the
-        above provisions concerning informal negotiations and binding
-        arbitration: (a) any Disputes seeking to enforce or protect, or
-        concerning the validity of, any of the intellectual property rights of a
-        Party; (b) any Dispute related to, or arising from, allegations of
-        theft, piracy, invasion of privacy, or unauthorized use; and (c) any
-        claim for injunctive relief.
+        There is no arbitration clause and no class-action waiver in these Terms
+        of Use.
       </p>
 
       <h2>Corrections</h2>
@@ -535,13 +482,15 @@ export function TermsBody() {
       <p>
         NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, OUR LIABILITY
         TO YOU FOR ANY CAUSE WHATSOEVER AND REGARDLESS OF THE FORM OF THE
-        ACTION, WILL AT ALL TIMES BE LIMITED TO THE GREATER OF (A) THE AMOUNT
-        PAID, IF ANY, BY YOU TO US DURING THE <Flag>[twelve]</Flag> MONTH
-        PERIOD PRIOR TO ANY CAUSE OF ACTION ARISING OR (B){" "}
-        <Flag>[$100]</Flag>. CERTAIN STATE LAWS DO NOT ALLOW LIMITATIONS ON
-        IMPLIED WARRANTIES OR THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES. IF
-        THESE LAWS APPLY TO YOU, SOME OR ALL OF THE ABOVE DISCLAIMERS OR
-        LIMITATIONS MAY NOT APPLY TO YOU, AND YOU MAY HAVE ADDITIONAL RIGHTS.
+        ACTION, WILL AT ALL TIMES BE LIMITED TO{" "}
+        <Flag>
+          [liability cap — dollar amount, fees paid in a lookback period, or
+          none because Mocha is free]
+        </Flag>
+        . CERTAIN STATE LAWS DO NOT ALLOW LIMITATIONS ON IMPLIED WARRANTIES OR
+        THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES. IF THESE LAWS APPLY TO
+        YOU, SOME OR ALL OF THE ABOVE DISCLAIMERS OR LIMITATIONS MAY NOT APPLY
+        TO YOU, AND YOU MAY HAVE ADDITIONAL RIGHTS.
       </p>
 
       <h2>Indemnification</h2>
@@ -653,14 +602,13 @@ export function TermsBody() {
         information regarding use of the Site, please contact us at:
       </p>
       <p>
-        <Flag>[Legal entity name]</Flag>
+        Mocha, an independent project operated by Barney J. Smith
         <br />
         <Flag>[Street address]</Flag>
         <br />
         <Flag>[City, State ZIP]</Flag>
         <br />
-        <a href="mailto:help@usemocha.app">help@usemocha.app</a>{" "}
-        <Flag>[confirm email / phone]</Flag>
+        <a href="mailto:help@usemocha.app">help@usemocha.app</a>
       </p>
 
       <OpenQuestions />

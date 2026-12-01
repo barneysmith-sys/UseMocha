@@ -82,6 +82,8 @@ body:has(.ml) {
   font-size: 17px;
   line-height: 1.7;
   color: #0b1220;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .ml-prose > * + * {
@@ -97,17 +99,99 @@ body:has(.ml) {
   font-weight: 600;
 }
 
-.ml-prose h2:first-of-type {
-  margin-top: 0;
+.ml-prose code {
+  font-size: 0.88em;
+  background: #f6f7f9;
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .ml-prose p {
   margin: 0;
 }
 
+.ml-prose h3 {
+  margin-top: 1.4em;
+  margin-bottom: 0.35em;
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
 .ml-prose a {
   color: #0754ff;
   text-underline-offset: 0.14em;
+}
+
+.ml-prose ul,
+.ml-prose ol {
+  margin: 0.4em 0 0;
+  padding-left: 1.25em;
+}
+
+.ml-prose li + li {
+  margin-top: 0.35em;
+}
+
+.ml-prose li ul,
+.ml-prose li ol {
+  margin-top: 0.35em;
+}
+
+.ml-short {
+  font-size: 15px;
+  color: #3d4659;
+}
+
+.ml-toc {
+  padding: 0;
+  list-style: none;
+}
+
+.ml-toc li {
+  margin-top: 0.28em;
+}
+
+.ml-toc a {
+  text-decoration: none;
+}
+
+.ml-toc a:hover {
+  text-decoration: underline;
+}
+
+.ml-tablewrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 0.8em;
+}
+
+.ml-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.ml-prose th,
+.ml-prose td {
+  border: 1px solid #e4e7ee;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ml-prose th {
+  background: #f6f7f9;
+  font-weight: 600;
+}
+
+.ml-flag {
+  background: #fff4cc;
+  padding: 0 0.18em;
 }
 
 .ml-prose a:hover {

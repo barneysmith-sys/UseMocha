@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { LegalDoc, LegalEndNav } from "@/components/legal/LegalDoc";
+import { LegalDoc } from "@/components/legal/LegalDoc";
+import { TermsBody } from "@/components/legal/TermsBody";
 
 const title = "Terms of Use";
 const description = "The terms that govern your use of Mocha’s interview practice product.";
@@ -27,21 +28,7 @@ export default function TermsPage() {
       <link rel="canonical" href="https://usemocha.app/terms" />
       <link rel="stylesheet" href="/mocha-legal/mocha-legal.css" />
       <LegalDoc kind="terms">
-        <p className="ml-kicker">Effective date: to be published</p>
-        <h2>Document status</h2>
-        <p className="ml-note">
-          Finalized Terms of Use copy has not been supplied. This is the public page for that
-          document. Shipping this URL without the approved text is a release blocker.
-        </p>
-        <h2>Contact</h2>
-        <p>
-          Until the terms are published, questions can be sent to{" "}
-          <a href="https://barneyjsmith.com" rel="noopener noreferrer" target="_blank">
-            Barney J. Smith
-          </a>
-          , founder of Mocha.
-        </p>
-        <LegalEndNav current="terms" />
+        <TermsBody />
       </LegalDoc>
     </>
   );

@@ -11,7 +11,7 @@ export function AboutMocha() {
           </div>
 
           <h1 className="ma-title" id="ma-title">
-            About Mocha
+            About <a href="/" aria-label="Mocha home">Mocha</a>
           </h1>
         </div>
 

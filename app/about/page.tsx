@@ -36,7 +36,7 @@ export default function AboutPage() {
   return (
     <>
       <link rel="canonical" href="https://usemocha.app/about" />
-      <link rel="stylesheet" href="/mocha-about/mocha-about.css?v=1" />
+      <link rel="stylesheet" href="/mocha-about/mocha-about.css?v=2" />
       <link rel="preload" href="/mocha-about/assets/hand-pixels.png" as="image" />
       <link rel="preload" href="/mocha-about/mocha-about.js?v=1" as="script" />
       <AboutMocha />

@@ -27,6 +27,9 @@ html:has(.ma), body:has(.ma) { background: #031BFA; }
   position: absolute; left: calc(119 * var(--u)); top: calc(118 * var(--u)); margin: 0;
   font-size: calc(49 * var(--u)); line-height: 1; font-weight: 700; letter-spacing: -.012em;
 }
+.ma-title a { color: inherit; text-decoration: none; }
+.ma-title a:hover { opacity: .82; }
+.ma-title a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .ma-note { position: absolute; left: calc(117 * var(--u)); top: calc(1002 * var(--u)); right: calc(100 * var(--u)); display: flex; gap: calc(39 * var(--u)); }
 .ma-ef { width: calc(134 * var(--u)); height: calc(134 * var(--u)); flex: none; display: block; }
 .ma-copy { margin-top: calc(-5 * var(--u)); }

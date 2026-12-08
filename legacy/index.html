@@ -473,7 +473,7 @@ svg{display:block}
       <a class="btn btn--o" data-app href="/app" rel="noopener">Open your dashboard</a>
     </div>
     <div class="hero-meta mono">
-      <span>3,000 students</span><span>23 universities</span><span>Free forever</span>
+      <span>4,000+ students</span><span>23 universities</span><span>Free forever</span>
     </div>
   </div>
 
@@ -538,7 +538,7 @@ svg{display:block}
     <span class="floor-pin fp3" style="left:71%;top:31%"></span>
     <span class="floor-pin fp4" style="left:36%;top:72%"></span>
     <div class="floor-tag mono">
-      <span><b>3000</b> students</span>
+      <span><b>4,000+</b> students</span>
       <span><b>23</b> universities</span>
       <span><b>8</b> tracks live</span>
       <span><b>32</b> questions</span>
@@ -648,7 +648,7 @@ svg{display:block}
 <section class="used" id="campuses">
   <div class="used-in">
     <div class="used-head">
-      <h2 class="up">3,000 students found Mocha by word of mouth</h2>
+      <h2 class="up">4,000+ students found Mocha by word of mouth</h2>
       <p class="up">Every university below arrived the way interview advice actually travels, between people sitting the same recruiting cycle. No paid acquisition, no launch campaign.</p>
     </div>
   </div>
@@ -665,7 +665,7 @@ svg{display:block}
         <p>Built for a single recruiting cycle, then passed to a group chat, then to a class year. Students at 23 universities found it before there was anything to launch.</p>
       </div>
       <div class="figs up">
-        <div><b data-n="3000">0</b><span>Students practising</span></div>
+        <div><b data-n="4000" data-suffix="+">0</b><span>Students practising</span></div>
         <div><b data-n="23">0</b><span>Universities</span></div>
         <div><b data-n="74">0</b><span>Per cent return weekly</span></div>
         <div><b>+2.4</b><span>Average score lift</span></div>
@@ -748,7 +748,7 @@ svg{display:block}
   </details>
   <details>
     <summary>Is it actually free?</summary>
-    <p>Yes. One session a day with full firm grade scoring, a STAR breakdown and a shareable score card. No credit card and no trial clock. 3,000 students have practised on Mocha. Pro is $9 a month for unlimited sessions, your university ranking, and the rewritten answer at offer standard.</p>
+    <p>Yes. One session a day with full firm grade scoring, a STAR breakdown and a shareable score card. No credit card and no trial clock. 4,000+ students have practised on Mocha. Pro is $9 a month for unlimited sessions, your university ranking, and the rewritten answer at offer standard.</p>
   </details>
   <details>
     <summary>How much time does it take?</summary>
@@ -1226,7 +1226,10 @@ loadTrack(0);
     if (!e.isIntersecting) return;
     e.target.querySelectorAll('b[data-n]').forEach(b => {
       const to = +b.dataset.n, t0 = performance.now();
-      const fmt = v => to >= 1000 ? v.toLocaleString('en-US') : v;
+      const fmt = v => {
+        const n = to >= 1000 ? v.toLocaleString('en-US') : String(v);
+        return b.dataset.suffix ? n + b.dataset.suffix : n;
+      };
       (function s(t){ const p = Math.min(1,(t-t0)/1100); b.textContent = fmt(Math.round(to*(1-Math.pow(1-p,3)))); if(p<1) requestAnimationFrame(s); })(t0);
     });
     o.unobserve(e.target);

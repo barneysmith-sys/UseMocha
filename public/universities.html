@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FDFDFC">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mocha for Universities | Interview readiness at scale">
-<meta property="og:description" content="3,000 students found Mocha organically across 23 universities, with zero paid acquisition.">
+<meta property="og:description" content="4,000+ students found Mocha organically across 23 universities, with zero paid acquisition.">
 <meta property="og:url" content="https://usemocha.app/universities.html">
 <meta property="og:image" content="https://usemocha.app/og/landing.png">
 <meta property="og:image:width" content="1200">
@@ -194,11 +194,11 @@ u.hb{text-decoration:none;box-shadow:inset 0 -.32em 0 var(--peri)}
 
 <section class="sec">
   <div class="sec-head">
-    <h2 class="h2 up">3,000 students found Mocha before anyone marketed it to them</h2>
+    <h2 class="h2 up">4,000+ students found Mocha before anyone marketed it to them</h2>
     <p class="up">No campus rollout, no career services contract, and nothing paid for. Students passed it between themselves inside their own recruiting cycles, which is the part a partnership would build on.</p>
   </div>
   <div class="grid4">
-    <div class="up"><b data-n="3000">0</b><span>Students practising</span></div>
+    <div class="up"><b data-n="4000" data-suffix="+">0</b><span>Students practising</span></div>
     <div class="up"><b data-n="23">0</b><span>Universities represented</span></div>
     <div class="up"><b>$0</b><span>Paid to acquire them</span></div>
     <div class="up"><b data-n="74">0</b><span>Per cent return weekly</span></div>
@@ -286,7 +286,10 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   e.target.classList.add('in');
   e.target.querySelectorAll('b[data-n]').forEach(b => {
     const to = +b.dataset.n, t0 = performance.now();
-    const fmt = v => to >= 1000 ? v.toLocaleString('en-US') : v;
+    const fmt = v => {
+      const n = to >= 1000 ? v.toLocaleString('en-US') : String(v);
+      return b.dataset.suffix ? n + b.dataset.suffix : n;
+    };
     (function s(t){ const p = Math.min(1,(t-t0)/1100); b.textContent = fmt(Math.round(to*(1-Math.pow(1-p,3)))); if(p<1) requestAnimationFrame(s); })(t0);
   });
   io.unobserve(e.target);
